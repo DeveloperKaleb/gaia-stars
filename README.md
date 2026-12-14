@@ -2,8 +2,9 @@
 
 The stars behind the "Our Cosmic Address" map on
 [developerkaleb.github.io/PortfolioWebPage](https://developerkaleb.github.io/PortfolioWebPage/rubin/rubin.html):
-every star in Gaia Data Release 3 whose distance is known to within 1%, 5,837,823 of
-them, as small binary tiles the page loads as its view needs them.
+every star in Gaia Data Release 4 whose distance is known to within 1%, 12,421,974 of
+them (`dr4-1pct`, used since 2026-12-14), as small binary tiles the page loads as its view
+needs them. The Data Release 3 set it used before, 5,837,823 stars, stays in `dr3-1pct`.
 
 Published with GitHub Pages at `developerkaleb.github.io/gaia-stars/`, on the same site
 as the page, so a visitor's browser contacts nothing but the site's own host. Nothing here
@@ -23,6 +24,14 @@ The stars were selected from `gaiadr3.gaia_source` through the
 
 Gaia DR3: Gaia Collaboration, Vallenari et al. 2023, A&A 674, A1.
 
+The DR4 stars (`dr4-1pct`) were selected from `gaiadr4.gaia_source` with
+`parallax_over_error > 90`, then kept where the parallax less DR4's
+`tentative_parallax_bias` is over 100 times its error; each is placed by that corrected
+parallax, a correction ESA itself calls tentative. Positions are at DR4's epoch, J2017.5.
+
+Gaia DR4: Gaia Collaboration, Brown et al. 2026, "Gaia Data Release 4. Content and
+Properties", arXiv 2612.06191.
+
 ## Licence
 
 Gaia data are released under the
@@ -40,7 +49,9 @@ attribution above.
 | `dr3-1pct/r<path>.names.json` | The friendlier names some of a tile's stars have, `{ k: name }` by place in the tile: added 2026-11-19 |
 | `dr3-1pct/r<path>.first.json` | The oldest catalogue each star is in, `{ k: code }`, the codes those of `FIRST_RECORDS` in the site's `js/starnames.js`; a star not listed is in none older than Gaia: added 2026-11-19 |
 
-A new selection or format goes in a folder of its own beside this one, so the page can
+`dr4-1pct/` holds the same files for the DR4 stars, in the same format.
+
+A new selection or format goes in a folder of its own beside the others, so the page can
 move to it without the old one changing under it.
 
 ## The format
@@ -66,21 +77,24 @@ only about a star a reader has picked:
 
 | Bytes | What |
 |---|---|
-| 8 per star | Its Gaia DR3 `source_id`, as uint64 |
+| 8 per star | Its Gaia `source_id` (DR3's in `dr3-1pct`, DR4's in `dr4-1pct`), as uint64 |
 | 4 | How many of the tile's stars have a Hipparcos number, as uint32 |
 | 8 per such star | Its place in the tile, then its Hipparcos number, both uint32 |
 
-Hipparcos numbers are those Gaia's `gaiadr3.hipparcos2_best_neighbour` gives. The tiles
+Hipparcos numbers are those Gaia's `gaiadr3.hipparcos2_best_neighbour` gives; a DR4 star
+takes its DR3 match's (`gaiadr4.dr3_neighbourhood`, probable matches only). The tiles
 were rebuilt with the IDs and checked byte for byte against those already here, so the
 `.bin` files did not change.
 
 A star's name file entry, where it has one, is the best of: a proper name, Bayer, Flamsteed,
 Wolf or Ross, Gliese (GJ), a variable star's name, HD, LHS; the page falls back on the
-Hipparcos number, then Gaia's. 62,682 stars have one. The names come from
+Hipparcos number, then Gaia's. 62,682 stars have one in `dr3-1pct`, 58,092 in `dr4-1pct`
+(named through their DR3 matches). The names come from
 [SIMBAD](https://simbad.u-strasbg.fr/) (Wenger et al. 2000, A&AS 143, 9), asked through
 its mirror at IDIA while Strasbourg was offline, with data to 2026-10-14; and HD numbers
 from the Hipparcos catalogue (ESA 1997, VizieR I/239). This research has made use of the
 SIMBAD database, operated at CDS, Strasbourg, France.
 
 The code that writes and reads them is `js/startiles.js` in the site repository, with
-its tests; the tools are `tools/gaiastars/fetch.mjs` and `build.mjs`.
+its tests; the tools are `tools/gaiastars/fetch.mjs`, `fetch-dr4.mjs`, `build.mjs` and
+`names.mjs`.
