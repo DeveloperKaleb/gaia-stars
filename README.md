@@ -5,6 +5,8 @@ The stars behind the "Our Cosmic Address" map on
 every star in Gaia Data Release 4 whose distance is known to within 1%, 12,421,974 of
 them (`dr4-1pct`, used since 2026-12-14), as small binary tiles the page loads as its view
 needs them. The Data Release 3 set it used before, 5,837,823 stars, stays in `dr3-1pct`.
+Since 2026-12-15 the neighborhood shows by default only young, hot stars, which still
+trace the spiral arms they were born in: 322,678 of them in `young-zari2021`.
 
 Published with GitHub Pages at `developerkaleb.github.io/gaia-stars/`, on the same site
 as the page, so a visitor's browser contacts nothing but the site's own host. Nothing here
@@ -32,6 +34,12 @@ parallax, a correction ESA itself calls tentative. Positions are at DR4's epoch,
 Gaia DR4: Gaia Collaboration, Brown et al. 2026, "Gaia Data Release 4. Content and
 Properties", arXiv 2612.06191.
 
+The young stars (`young-zari2021`) are the OBA sample of Zari, Rix, Frankel et al. 2021,
+"Mapping luminous hot stars in the Galaxy", A&A 650, A112, built from Gaia EDR3 and 2MASS:
+its `filtered` table (VizieR J/A+A/650/A112), kept where half the spread between its 16th
+and 84th percentile distances is under 10% of the median distance. Each star is placed at
+that median distance, with Gaia's position.
+
 ## Licence
 
 Gaia data are released under the
@@ -49,7 +57,8 @@ attribution above.
 | `dr3-1pct/r<path>.names.json` | The friendlier names some of a tile's stars have, `{ k: name }` by place in the tile: added 2026-11-19 |
 | `dr3-1pct/r<path>.first.json` | The oldest catalogue each star is in, `{ k: code }`, the codes those of `FIRST_RECORDS` in the site's `js/starnames.js`; a star not listed is in none older than Gaia: added 2026-11-19 |
 
-`dr4-1pct/` holds the same files for the DR4 stars, in the same format.
+`dr4-1pct/` holds the same files for the DR4 stars, in the same format, and
+`young-zari2021/` for the young stars (its ids are Gaia DR3 source ids).
 
 A new selection or format goes in a folder of its own beside the others, so the page can
 move to it without the old one changing under it.
